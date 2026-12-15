@@ -16,6 +16,7 @@ import org.openmrs.module.rwandapharmacymanagement.model.InventoryBalance;
 import org.openmrs.module.rwandapharmacymanagement.model.PatientDispensingRequest;
 import org.openmrs.module.rwandapharmacymanagement.model.PatientDispensingRequestLine;
 import org.openmrs.module.rwandapharmacymanagement.model.PharmacyLocation;
+import org.openmrs.module.rwandapharmacymanagement.util.DosingInstructionsSupport;
 import org.openmrs.module.rwandapharmacymanagement.web.support.CurrentPharmacySupport;
 import org.openmrs.module.rwandapharmacymanagement.web.support.PatientRequestVisibilitySupport;
 import org.openmrs.module.rwandapharmacymanagement.model.enums.PaymentExceptionType;
@@ -377,13 +378,14 @@ public class WithOrderPageController {
             Map<String, String> details = new LinkedHashMap<String, String>();
             DrugOrder matchingOrder = findMatchingOrder(request, line);
             if (matchingOrder != null) {
-                details.put("dose", matchingOrder.getDose() == null ? "" : matchingOrder.getDose().toString());
+                details.put("dose", DosingInstructionsSupport.formatDose(matchingOrder.getDose()));
                 details.put("doseUnits", matchingOrder.getDoseUnits() == null ? "" : matchingOrder.getDoseUnits().getDisplayString());
                 details.put("route", matchingOrder.getRoute() == null ? "" : matchingOrder.getRoute().getDisplayString());
                 details.put("frequency", matchingOrder.getFrequency() == null ? "" : matchingOrder.getFrequency().getName());
                 details.put("duration", matchingOrder.getDuration() == null ? "" : matchingOrder.getDuration().toString());
                 details.put("durationUnits", matchingOrder.getDurationUnits() == null ? "" : matchingOrder.getDurationUnits().getDisplayString());
-                details.put("instructions", matchingOrder.getDosingInstructions() == null ? matchingOrder.getInstructions() : matchingOrder.getDosingInstructions());
+                details.put("instructions", DosingInstructionsSupport.freeText(matchingOrder.getDosingInstructions() == null
+                        ? matchingOrder.getInstructions() : matchingOrder.getDosingInstructions()));
             }
             detailsByLineId.put(line.getPatientDispensingRequestLineId(), details);
         }

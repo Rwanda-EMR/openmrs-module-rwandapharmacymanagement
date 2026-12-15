@@ -39,6 +39,7 @@ import org.openmrs.module.rwandapharmacymanagement.model.PatientDispensingReques
 import org.openmrs.module.rwandapharmacymanagement.model.ProductMasterItem;
 import org.openmrs.module.rwandapharmacymanagement.model.enums.RequestStatus;
 import org.openmrs.module.rwandapharmacymanagement.model.enums.RequestType;
+import org.openmrs.module.rwandapharmacymanagement.util.DosingInstructionsSupport;
 import org.openmrs.module.rwandapharmacymanagement.util.PrescribableItemSupport;
 import org.openmrs.module.rwandapharmacymanagement.util.ProductMasterPrivilegeSupport;
 import org.springframework.transaction.support.TransactionSynchronizationAdapter;
@@ -3425,31 +3426,7 @@ public class PrescriptionServiceImpl extends BaseOpenmrsService implements Presc
     }
 
     String normalizeFreeTextInstructions(String instructions) {
-        String value = safe(instructions);
-        if (value.isEmpty()) {
-            return "";
-        }
-        StringBuilder builder = new StringBuilder();
-        String[] parts = value.split("\\s*;\\s*");
-        for (String part : parts) {
-            String cleanPart = safe(part);
-            if (cleanPart.isEmpty() || isGeneratedInstructionPart(cleanPart)) {
-                continue;
-            }
-            if (builder.length() > 0) {
-                builder.append("; ");
-            }
-            builder.append(cleanPart);
-        }
-        return builder.toString();
-    }
-
-    private boolean isGeneratedInstructionPart(String part) {
-        String normalized = part == null ? "" : part.trim().toLowerCase(Locale.ENGLISH);
-        return normalized.startsWith("dose:")
-                || normalized.startsWith("route:")
-                || normalized.startsWith("frequency:")
-                || normalized.startsWith("duration:");
+        return DosingInstructionsSupport.freeText(instructions);
     }
 
     private String safe(String value) {

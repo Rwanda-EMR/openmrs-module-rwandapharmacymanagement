@@ -539,7 +539,7 @@ public class HibernateDispensingDao implements DispensingDao {
                         + patientClause + " and (" + nameClause.toString() + ") "
                         + "group by pb.patient_bill_id "
                         + "order by count(distinct psb.patient_service_bill_id) desc, "
-                        + "abs(timestampdiff(second, coalesce(c.created_date, psb.created_date, pb.created_date), :referenceDate)) asc, "
+                        + "min(abs(timestampdiff(second, coalesce(c.created_date, psb.created_date, pb.created_date), :referenceDate))) asc, "
                         + "pb.patient_bill_id desc")
                 .setProperties(parameters)
                 .setMaxResults(1)
