@@ -27,6 +27,7 @@ import org.openmrs.module.rwandapharmacymanagement.model.PatientDispensingReques
 import org.openmrs.module.rwandapharmacymanagement.model.PharmacyLocation;
 import org.openmrs.module.rwandapharmacymanagement.model.ProductMasterItem;
 import org.openmrs.module.rwandapharmacymanagement.util.PrescribableItemSupport;
+import org.openmrs.module.rwandapharmacymanagement.util.DosingInstructionsSupport;
 import org.openmrs.module.rwandapharmacymanagement.web.support.FlashMessageSupport;
 import org.openmrs.ui.framework.UiUtils;
 import org.openmrs.ui.framework.annotation.SpringBean;
@@ -691,36 +692,8 @@ public class EnterPageController {
         info.frequency = drugOrder.getFrequency() == null ? "" : drugOrder.getFrequency().getName();
         info.duration = drugOrder.getDuration() == null ? "" : drugOrder.getDuration().toString();
         info.durationUnits = drugOrder.getDurationUnits() == null ? "" : drugOrder.getDurationUnits().getDisplayString();
-        info.instructions = normalizeFreeTextInstructions(drugOrder.getDosingInstructions() == null
+        info.instructions = DosingInstructionsSupport.freeText(drugOrder.getDosingInstructions() == null
                 ? drugOrder.getInstructions() : drugOrder.getDosingInstructions());
-    }
-
-    private String normalizeFreeTextInstructions(String instructions) {
-        String value = instructions == null ? "" : instructions.trim();
-        if (value.isEmpty()) {
-            return "";
-        }
-        StringBuilder builder = new StringBuilder();
-        String[] parts = value.split("\\s*;\\s*");
-        for (String part : parts) {
-            String cleanPart = part == null ? "" : part.trim();
-            if (cleanPart.isEmpty() || isGeneratedInstructionPart(cleanPart)) {
-                continue;
-            }
-            if (builder.length() > 0) {
-                builder.append("; ");
-            }
-            builder.append(cleanPart);
-        }
-        return builder.toString();
-    }
-
-    private boolean isGeneratedInstructionPart(String part) {
-        String normalized = part == null ? "" : part.trim().toLowerCase();
-        return normalized.startsWith("dose:")
-                || normalized.startsWith("route:")
-                || normalized.startsWith("frequency:")
-                || normalized.startsWith("duration:");
     }
 
     private org.openmrs.Drug resolveLineDrug(PatientDispensingRequestLine requestLine) {

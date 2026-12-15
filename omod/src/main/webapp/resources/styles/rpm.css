@@ -1,0 +1,796 @@
+/*
+ * Layout and shared components for pages that use the rwandapharmacymanagement simplePage decorator.
+ * The page itself (header, breadcrumbs, fonts, colours, tables, buttons) is styled by the RefApp theme;
+ * only add rules here for things the theme does not provide.
+ */
+
+:root {
+    --rpm-accent: #009384;
+    --rpm-accent-light: #e6f4f2;
+    --rpm-border: #dddddd;
+    --rpm-muted: #666666;
+    --rpm-hover: #f3f3f3;
+    --rpm-badge: #d9534f;
+}
+
+/* The theme caps the page at 1000px; stock and report tables need the room next to the navigation. */
+body {
+    max-width: 1440px;
+    width: 98%;
+}
+
+#content.container-fluid {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* ---------- Layout ---------- */
+
+.rpm-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.rpm-main {
+    flex: 1;
+    min-width: 0;
+    padding: 0 12px 12px 0;
+}
+
+@media (max-width: 768px) {
+    .rpm-layout {
+        flex-direction: column;
+    }
+    .rpm-nav {
+        width: 100%;
+    }
+    .rpm-main {
+        padding: 0 12px 12px;
+    }
+}
+
+/* ---------- Navigation ---------- */
+
+.rpm-nav {
+    width: 230px;
+    flex-shrink: 0;
+    border-right: 1px solid var(--rpm-border);
+    font-size: 0.85em;
+}
+
+.rpm-nav-header,
+.rpm-nav-header:link,
+.rpm-nav-header:visited {
+    display: block;
+    padding: 6px 12px 10px;
+    color: var(--rpm-accent);
+    font-size: 1.15em;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.rpm-nav-section {
+    border-top: 1px solid var(--rpm-border);
+}
+
+.rpm-nav-section-toggle,
+.rpm-nav-group-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    min-width: 0;
+}
+
+.rpm-nav-section-toggle {
+    padding: 8px 12px;
+}
+
+.rpm-nav-group-toggle {
+    padding: 6px 12px 6px 20px;
+}
+
+.rpm-nav-section-toggle:hover,
+.rpm-nav-group-toggle:hover {
+    background: var(--rpm-hover);
+}
+
+.rpm-nav-toggle-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.rpm-nav-section-title {
+    color: var(--rpm-muted);
+    font-size: 0.85em;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.rpm-nav-group-title {
+    font-weight: bold;
+}
+
+.rpm-nav-caret {
+    color: var(--rpm-muted);
+    font-size: 0.8em;
+    transition: transform 0.2s ease;
+}
+
+.rpm-nav-section.is-open > .rpm-nav-section-toggle .rpm-nav-caret,
+.rpm-nav-group.is-open > .rpm-nav-group-toggle .rpm-nav-caret {
+    transform: rotate(90deg);
+}
+
+.rpm-nav-section-links,
+.rpm-nav-group-links {
+    display: none;
+    padding-bottom: 4px;
+}
+
+.rpm-nav-section.is-open > .rpm-nav-section-links,
+.rpm-nav-group.is-open > .rpm-nav-group-links {
+    display: block;
+}
+
+.rpm-nav-link,
+.rpm-nav-link:link,
+.rpm-nav-link:visited {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 12px 5px 20px;
+    border-left: 3px solid transparent;
+    text-decoration: none;
+}
+
+.rpm-nav-group .rpm-nav-link {
+    padding-left: 32px;
+}
+
+.rpm-nav-link:hover {
+    background: var(--rpm-hover);
+    text-decoration: none;
+}
+
+.rpm-nav-link.active {
+    border-left-color: var(--rpm-accent);
+    background: var(--rpm-accent-light);
+    color: var(--rpm-accent);
+    font-weight: bold;
+}
+
+.rpm-nav-badge,
+.tile-count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 6px;
+    border-radius: 9px;
+    background: var(--rpm-badge);
+    color: #ffffff;
+    font-size: 0.75em;
+    font-weight: bold;
+    line-height: 1;
+}
+
+/* ---------- Page content ---------- */
+
+/* Pages lay out their forms in grids and expect fields to fill their cell. */
+.simple-page-content input[type="text"],
+.simple-page-content input[type="number"],
+.simple-page-content input[type="password"],
+.simple-page-content input[type="date"],
+.simple-page-content select,
+.simple-page-content textarea {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.simple-page-content table {
+    width: 100%;
+}
+
+.simple-page-content p {
+    margin: 0 0 10px 0;
+}
+
+.home-section-title {
+    margin-bottom: 12px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--rpm-border);
+    color: var(--rpm-muted);
+}
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+}
+
+.panel {
+    margin-bottom: 12px;
+    overflow: hidden;
+    border: 1px solid var(--rpm-border);
+    border-radius: 3px;
+    background: #ffffff;
+}
+
+.panel-hdr {
+    padding: 7px 11px;
+    border-bottom: 1px solid var(--rpm-border);
+    background: #f3f3f3;
+    font-weight: bold;
+}
+
+.panel-body {
+    padding: 12px;
+}
+
+/* ---------- Dashboard tiles (index page; replaced in phase 3) ---------- */
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.tile,
+.tile:link,
+.tile:visited {
+    display: block;
+    min-height: 108px;
+    padding: 14px 14px 12px;
+    border: 1px solid var(--rpm-border);
+    border-top: 3px solid var(--rpm-accent);
+    border-radius: 3px;
+    background: #ffffff;
+    color: inherit;
+    text-decoration: none;
+}
+
+.tile:hover {
+    background: var(--rpm-hover);
+    text-decoration: none;
+}
+
+.tile-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    background: var(--rpm-accent-light);
+    color: var(--rpm-accent);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.tile-label {
+    display: block;
+    font-weight: bold;
+    line-height: 1.25;
+}
+
+.tile-count-badge {
+    margin-left: 6px;
+}
+
+.tile-meta {
+    display: block;
+    margin-top: 4px;
+    color: var(--rpm-muted);
+    font-size: 0.8em;
+    line-height: 1.35;
+}
+
+/* ---------- Table pagination (added by rpm-page.js) ---------- */
+
+.rpm-table-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 8px 0 14px;
+    color: var(--rpm-muted);
+    font-size: 0.85em;
+}
+
+.rpm-table-pagination-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.simple-page-content .rpm-table-pagination select {
+    width: auto;
+    min-width: 64px;
+}
+
+.rpm-page-hidden {
+    display: none;
+}
+
+/* ---------- Searchable dropdowns (added by rpm-page.js) ---------- */
+
+.rpm-searchable {
+    position: relative;
+}
+
+.rpm-searchable-input {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.rpm-searchable-input.is-invalid {
+    border-color: var(--rpm-badge);
+    background: #fff6f6;
+}
+
+.rpm-searchable-list {
+    position: fixed;
+    display: none;
+    max-height: 240px;
+    overflow-y: auto;
+    z-index: 2500;
+    border: 1px solid var(--rpm-border);
+    border-radius: 3px;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.rpm-searchable-list.active {
+    display: block;
+}
+
+.rpm-searchable-option {
+    padding: 7px 8px;
+    border-bottom: 1px solid #eeeeee;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+.rpm-searchable-option:last-child {
+    border-bottom: none;
+}
+
+.rpm-searchable-option:hover,
+.rpm-searchable-option.is-active {
+    background: var(--rpm-accent-light);
+}
+
+.rpm-searchable-empty {
+    padding: 7px 8px;
+    color: var(--rpm-muted);
+}
+
+/* ---------- Shared page components ---------- */
+
+/* Buttons and boxes styled by the theme ignore the hidden attribute unless told to. */
+.simple-page-content [hidden] {
+    display: none !important;
+}
+
+.rpm-page-header {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin-bottom: 12px;
+}
+
+.rpm-page-header h2 {
+    margin: 0;
+}
+
+.rpm-page-context {
+    color: var(--rpm-muted);
+}
+
+.rpm-help {
+    margin: 6px 0 0;
+    color: var(--rpm-muted);
+    font-size: 0.85em;
+}
+
+.rpm-label {
+    color: var(--rpm-muted);
+    font-size: 0.8em;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-right: 4px;
+}
+
+.rpm-optional {
+    color: var(--rpm-muted);
+    font-weight: normal;
+}
+
+.rpm-num {
+    text-align: right;
+}
+
+.rpm-card {
+    margin-bottom: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--rpm-border);
+    border-radius: 4px;
+    background: #ffffff;
+}
+
+.rpm-card h3 {
+    margin-top: 0;
+}
+
+.rpm-card--warning {
+    border-left: 4px solid #f0ad4e;
+}
+
+.rpm-section-heading {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 18px 0 8px;
+}
+
+.rpm-section-heading h3 {
+    margin: 0;
+}
+
+.rpm-count {
+    display: inline-block;
+    min-width: 22px;
+    padding: 1px 7px;
+    border-radius: 11px;
+    background: #eeeeee;
+    color: var(--rpm-muted);
+    font-size: 0.8em;
+    text-align: center;
+}
+
+/* Status badges: one word or short phrase describing state. */
+.rpm-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 10px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    font-size: 0.8em;
+    font-weight: bold;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.rpm-status--success { background: #e6f4ea; border-color: #b7dfc2; color: #1e7b34; }
+.rpm-status--warning { background: #fff4e0; border-color: #f5d08a; color: #8a5a00; }
+.rpm-status--error   { background: #fdecea; border-color: #f3b8b2; color: #a12a1f; }
+.rpm-status--info    { background: #e8f1fb; border-color: #b9d3f0; color: #1d4f8a; }
+.rpm-status--special { background: #f1ecfb; border-color: #d3c4f2; color: #5b3a9e; }
+.rpm-status--muted   { background: #f3f3f3; border-color: #dddddd; color: #666666; }
+
+/* Notices: a sentence or two the user should read. */
+.rpm-notice {
+    margin: 0 0 12px;
+    padding: 10px 14px;
+    border: 1px solid;
+    border-left-width: 4px;
+    border-radius: 4px;
+}
+
+.rpm-notice--info    { background: #f4f8fd; border-color: #b9d3f0; color: #1d4f8a; }
+.rpm-notice--success { background: #f3faf5; border-color: #b7dfc2; color: #1e7b34; }
+.rpm-notice--warning { background: #fffaf0; border-color: #f5d08a; color: #6d4700; }
+.rpm-notice--error   { background: #fdf3f2; border-color: #f3b8b2; color: #a12a1f; }
+.rpm-notice--special { background: #f8f5fd; border-color: #d3c4f2; color: #4a2f82; }
+
+.rpm-inline-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+}
+
+.simple-page-content .rpm-inline-form select {
+    width: auto;
+    min-width: 220px;
+}
+
+.rpm-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 14px;
+}
+
+.rpm-form-grid label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: bold;
+}
+
+.rpm-form-grid-full {
+    grid-column: 1 / -1;
+}
+
+.rpm-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rpm-border);
+}
+
+.rpm-form-actions--end {
+    justify-content: flex-end;
+    border-top: 0;
+    padding-top: 0;
+}
+
+.rpm-link-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--rpm-muted);
+    font: inherit;
+    font-size: 0.85em;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.rpm-link-button:hover {
+    color: #a12a1f;
+    background: none;
+}
+
+.rpm-confirm-inline {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid #f3b8b2;
+    border-radius: 4px;
+    background: #fdf3f2;
+}
+
+/* ---------- Patient bar ---------- */
+
+.rpm-patient-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    border: 1px solid var(--rpm-border);
+    border-left: 4px solid var(--rpm-accent);
+    border-radius: 4px;
+    background: #ffffff;
+}
+
+.rpm-patient-name {
+    font-size: 1.3em;
+    font-weight: bold;
+}
+
+.rpm-patient-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin-top: 4px;
+}
+
+.rpm-patient-bar-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.rpm-patient-bar-links {
+    display: flex;
+    gap: 14px;
+    font-size: 0.85em;
+}
+
+/* ---------- Request picker ---------- */
+
+.rpm-request-picker label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.rpm-request-picker-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.rpm-request-picker-row > :first-child {
+    flex: 1;
+    min-width: 0;
+}
+
+/* ---------- Dispensing table: one line per batch, one <tbody> per order line ---------- */
+
+.rpm-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.rpm-table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--rpm-border);
+}
+
+.simple-page-content table.rpm-rx-table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    font-size: 0.9em;
+}
+
+.rpm-rx-table th,
+.rpm-rx-table td {
+    padding: 6px 10px;
+    border: 0;
+    border-bottom: 1px solid #eeeeee;
+    text-align: left;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.rpm-rx-table thead th {
+    border-bottom: 1px solid var(--rpm-border);
+    background: #f3f3f3;
+}
+
+/* Zebra by order line, not by row, so a drug's batch rows read as one block. */
+.rpm-rx-table tr:nth-child(even),
+.rpm-rx-table tr:nth-child(odd) {
+    background: transparent;
+}
+
+.rpm-rx-table tbody.rpm-rx-line:nth-of-type(even) {
+    background: #fffdf7;
+}
+
+.rpm-rx-table .rpm-num {
+    text-align: right;
+}
+
+.rpm-rx-name {
+    font-weight: bold;
+    white-space: normal !important;
+    min-width: 160px;
+}
+
+.rpm-rx-how {
+    white-space: normal !important;
+    min-width: 180px;
+}
+
+.rpm-rx-note {
+    color: var(--rpm-muted);
+    font-style: italic;
+}
+
+.rpm-rx-left {
+    display: block;
+    color: var(--rpm-muted);
+    font-size: 0.85em;
+}
+
+.rpm-rx-batch {
+    font-family: monospace, serif;
+}
+
+.rpm-rx-expiring {
+    color: #8a5a00;
+    font-weight: bold;
+}
+
+.rpm-rx-table tr.rpm-rx-cont td {
+    border-top: 0;
+}
+
+.rpm-rx-cont-label {
+    padding-left: 24px !important;
+    color: #888888;
+}
+
+.rpm-rx-hint {
+    white-space: normal !important;
+    color: #1d4f8a;
+}
+
+.simple-page-content .rpm-rx-table input[type="number"] {
+    width: 80px;
+    text-align: right;
+}
+
+.rpm-rx-line.is-closed td {
+    color: var(--rpm-muted);
+    background: #f9f9f9;
+}
+
+.rpm-rx-line.is-closed .rpm-rx-name {
+    font-weight: normal;
+    text-decoration: line-through;
+}
+
+.rpm-rx-action {
+    width: 1%;
+    text-align: right !important;
+}
+
+.simple-page-content button.rpm-row-action {
+    min-width: 0;
+    margin: 0;
+    padding: 4px 8px;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: #888888;
+    font-size: 1.1em;
+    cursor: pointer;
+}
+
+.simple-page-content button.rpm-row-action:hover,
+.simple-page-content button.rpm-row-action:focus {
+    color: #a12a1f;
+    background: none;
+}
+
+.rpm-rx-confirm td {
+    white-space: normal !important;
+    background: #fdf3f2;
+}
+
+@media (max-width: 900px) {
+    .rpm-patient-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .rpm-patient-bar-side {
+        align-items: flex-start;
+    }
+    .rpm-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
